@@ -115,7 +115,8 @@ a:focus-visible{outline-color:#a8c5ff}
 .contact .eyebrow{color:rgba(255,255,255,.73)}.contact .eyebrow>span{background:#dce8ff;box-shadow:0 0 10px rgba(220,232,255,.45)}
 .contact h2{margin-top:22px}.contact h2 em{color:#cbdcff}
 .contact__inner>p:not(.eyebrow){margin:18px 0 24px;color:rgba(255,255,255,.73);font-size:13px}
-.contact__email{color:#fff;font-weight:750;text-decoration-thickness:1px;text-underline-offset:4px}
+.contact .contact__email,.contact .contact__email:visited{color:#fff1a8;font-weight:800;text-decoration-color:rgba(255,241,168,.9);text-decoration-thickness:2px;text-underline-offset:4px;text-shadow:0 1px 2px rgba(3,8,27,.5),0 0 14px rgba(255,241,168,.3)}
+.contact .contact__email:hover,.contact .contact__email:focus-visible{color:#fff;text-decoration-color:#fff;text-shadow:0 0 15px rgba(255,255,255,.55)}
 .button--dark{min-width:242px;color:#eef3ff;background:#111827;border-color:rgba(255,255,255,.17)}
 .button--dark b{color:#16213a;background:#d5e2ff}
 .contact__scribble{position:absolute;right:clamp(25px,8vw,120px);bottom:32px;color:rgba(255,255,255,.64);font:italic 650 16px/1 var(--display);transform:rotate(-8deg)}
