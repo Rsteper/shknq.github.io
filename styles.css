@@ -115,8 +115,21 @@ a:focus-visible{outline-color:#a8c5ff}
 .contact .eyebrow{color:rgba(255,255,255,.73)}.contact .eyebrow>span{background:#dce8ff;box-shadow:0 0 10px rgba(220,232,255,.45)}
 .contact h2{margin-top:22px}.contact h2 em{color:#cbdcff}
 .contact__inner>p:not(.eyebrow){margin:18px 0 24px;color:rgba(255,255,255,.73);font-size:13px}
-.contact .contact__email,.contact .contact__email:visited{color:#fff1a8;font-weight:800;text-decoration-color:rgba(255,241,168,.9);text-decoration-thickness:2px;text-underline-offset:4px;text-shadow:0 1px 2px rgba(3,8,27,.5),0 0 14px rgba(255,241,168,.3)}
-.contact .contact__email:hover,.contact .contact__email:focus-visible{color:#fff;text-decoration-color:#fff;text-shadow:0 0 15px rgba(255,255,255,.55)}
+.contact .contact__email,.contact .contact__email:visited{color:#fff!important;font-weight:750;text-decoration-color:rgba(255,255,255,.9);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .22s ease,text-decoration-color .22s ease,text-shadow .22s ease}
+.contact .contact__email:hover,.contact .contact__email:focus-visible{color:#dce8ff!important;text-decoration-color:#dce8ff;text-shadow:0 0 12px rgba(255,255,255,.36)}
+.button--dark{appearance:none;cursor:pointer}
+.button--dark:focus-visible{outline:2px solid #dce8ff;outline-offset:3px}
+.copy-toast[hidden]{display:none}
+.copy-toast{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:1000;display:flex;width:max-content;max-width:min(440px,calc(100vw - 32px));align-items:center;gap:13px;padding:14px 13px 14px 16px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(13,19,30,.96);box-shadow:0 16px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);color:#f5f7fa;font:650 13px/1.45 var(--body);opacity:0;pointer-events:none;transform:translateY(10px) scale(.985);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.2,1);backdrop-filter:blur(16px)}
+.copy-toast.is-visible{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.copy-toast.is-leaving{opacity:0;pointer-events:none;transform:translateY(7px) scale(.985)}
+.copy-toast__icon{display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;border:1px solid rgba(133,226,171,.25);border-radius:50%;background:rgba(54,178,112,.14);color:#77e2a2}
+.copy-toast__icon svg{width:17px;height:17px}.copy-toast__error-icon{display:none}
+.copy-toast__message{min-width:0;overflow-wrap:anywhere}
+.copy-toast__close{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;margin:-4px -4px -4px 2px;border:0;border-radius:10px;background:transparent;color:rgba(245,247,250,.62);cursor:pointer;transition:background .2s ease,color .2s ease}
+.copy-toast__close:hover,.copy-toast__close:focus-visible{background:rgba(255,255,255,.09);color:#fff}.copy-toast__close:focus-visible{outline:2px solid #a8c5ff;outline-offset:2px}
+.copy-toast__close svg{width:18px;height:18px}
+.copy-toast.is-error{border-color:rgba(255,160,160,.22)}.copy-toast.is-error .copy-toast__icon{border-color:rgba(255,147,147,.25);background:rgba(221,80,80,.14);color:#ff9a9a}.copy-toast.is-error .copy-toast__check{display:none}.copy-toast.is-error .copy-toast__error-icon{display:block}
 .button--dark{min-width:242px;color:#eef3ff;background:#111827;border-color:rgba(255,255,255,.17)}
 .button--dark b{color:#16213a;background:#d5e2ff}
 .contact__scribble{position:absolute;right:clamp(25px,8vw,120px);bottom:32px;color:rgba(255,255,255,.64);font:italic 650 16px/1 var(--display);transform:rotate(-8deg)}
@@ -162,6 +175,7 @@ a:focus-visible{outline-color:#a8c5ff}
 .process-step{grid-template-columns:36px 1fr 20px;gap:10px;min-height:101px}
 .about{grid-template-columns:1fr;gap:37px;padding-block:80px}.about__visual{min-height:310px}
 .contact{min-height:435px;padding:68px 22px 78px}.contact__scribble{right:25px;bottom:24px}
+.copy-toast{right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);gap:10px;padding:11px 10px 11px 12px;border-radius:14px;font-size:12px}.copy-toast__close{width:40px;height:40px;flex-basis:40px}
 .site-footer{flex-wrap:wrap;padding:21px 20px}.site-footer p{order:3;width:100%}
 }
 @media(prefers-reduced-motion:reduce){

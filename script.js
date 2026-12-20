@@ -5,6 +5,12 @@
   const hero = document.querySelector('.hero');
   const heroGlow = document.querySelector('.hero__glow');
   const heroFrame = document.getElementById('heroFrame');
+  const copyEmailButton = document.getElementById('copyEmailButton');
+  const copyToast = document.getElementById('copyToast');
+  const copyToastMessage = document.getElementById('copyToastMessage');
+  const copyToastClose = document.getElementById('copyToastClose');
+  let toastTimer = 0;
+  let toastExitTimer = 0;
 
   if (!reducedMotion && heroFrame) {
     let isBlue = false;
@@ -13,6 +19,73 @@
       heroFrame.classList.toggle('is-blue', isBlue);
     }, 5200);
   }
+
+  const clearToastTimers = () => {
+    window.clearTimeout(toastTimer);
+    window.clearTimeout(toastExitTimer);
+    toastTimer = 0;
+    toastExitTimer = 0;
+  };
+
+  const dismissToast = () => {
+    if (!copyToast || copyToast.hidden) return;
+    clearToastTimers();
+    copyToast.classList.remove('is-visible');
+    copyToast.classList.add('is-leaving');
+    toastExitTimer = window.setTimeout(() => {
+      copyToast.hidden = true;
+      copyToast.classList.remove('is-leaving', 'is-error');
+      if (document.activeElement === copyToastClose && copyEmailButton) copyEmailButton.focus();
+      toastExitTimer = 0;
+    }, reducedMotion ? 0 : 280);
+  };
+
+  const showToast = (kind) => {
+    if (!copyToast || !copyToastMessage) return;
+    clearToastTimers();
+    copyToastMessage.textContent = kind === 'success'
+      ? 'Електронну адресу скопійовано!'
+      : 'Не вдалося скопіювати адресу. Спробуй ще раз.';
+    copyToast.classList.toggle('is-error', kind === 'error');
+    copyToast.classList.remove('is-leaving');
+    copyToast.hidden = false;
+    copyToast.classList.add('is-visible');
+    toastTimer = window.setTimeout(dismissToast, 2500);
+  };
+
+  const fallbackCopy = (value) => {
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.setAttribute('aria-hidden', 'true');
+    field.style.position = 'fixed';
+    field.style.top = '0';
+    field.style.left = '-9999px';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
+    field.remove();
+    return copied;
+  };
+
+  if (copyEmailButton) {
+    copyEmailButton.addEventListener('click', async () => {
+      const email = 'bocanoleksandr@gmail.com';
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch { copied = false; }
+      if (!copied) copied = fallbackCopy(email);
+      showToast(copied ? 'success' : 'error');
+    });
+  }
+  if (copyToastClose) copyToastClose.addEventListener('click', dismissToast);
 
   if (reducedMotion) {
     revealItems.forEach((item) => item.classList.add('is-visible'));

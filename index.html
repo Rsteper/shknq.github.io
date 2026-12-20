@@ -129,11 +129,22 @@
         <p class="eyebrow eyebrow--dark"><span></span> Наступний крок</p>
         <h2 id="contactTitle">Створімо щось<br><em>із характером.</em></h2>
         <p>Для зв’язку щодо сайтів: <a class="contact__email" href="mailto:bocanoleksandr@gmail.com">bocanoleksandr@gmail.com</a></p>
-        <a class="button button--dark" href="mailto:bocanoleksandr@gmail.com"><span>Написати про проєкт</span><b aria-hidden="true">↗</b></a>
+        <button class="button button--dark" id="copyEmailButton" type="button"><span>Написати про проєкт</span><b aria-hidden="true">↗</b></button>
       </div>
       <span class="contact__scribble" aria-hidden="true">рухайся ✳ далі</span>
     </section>
   </main>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="copy-toast__icon" aria-hidden="true">
+      <svg class="copy-toast__check" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="copy-toast__error-icon" viewBox="0 0 24 24" fill="none"><path d="M12 7.5v5m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="copy-toast__message" id="copyToastMessage"></span>
+    <button class="copy-toast__close" id="copyToastClose" type="button" aria-label="Закрити повідомлення">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 
   <footer class="site-footer" id="footer">
     <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand__word">RITM<small>WEB · MOTION</small></span></a>
