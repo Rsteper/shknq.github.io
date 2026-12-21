@@ -81,11 +81,18 @@ a:focus-visible{outline-color:#a8c5ff}
 .project__next-copy h3{margin:13px 0 18px;font:750 clamp(22px,3vw,34px)/1.05 var(--display);letter-spacing:-.05em}
 .project__next-copy h3 em{color:#a8c5ff;font-style:normal}
 .project--forme{grid-template-columns:1.05fr .95fr}
+.project--triform{grid-template-columns:1.05fr .95fr}
 .project__forme-visual{position:relative;display:block;min-height:245px;color:#fff;text-decoration:none;background:#14171b}
 .project__forme-visual img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.72) contrast(1.04);transition:transform .9s cubic-bezier(.16,1,.3,1),filter .6s ease}
 .project__forme-visual:hover img{transform:scale(1.05);filter:saturate(.96) contrast(1.05)}
 .project__forme-visual .project__wash{background:linear-gradient(0deg,rgba(5,8,13,.74),transparent 60%),linear-gradient(120deg,rgba(9,18,36,.25),transparent 58%)}
 .project__forme-visual .project__wordmark{left:20px;bottom:21px;font-size:clamp(33px,5vw,58px)}
+.project__triform-visual{position:relative;display:block;min-height:245px;overflow:hidden;background:#e8e9e4;color:#101a35;text-decoration:none}
+.project__triform-art{display:block;width:100%;height:100%;min-height:245px;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.project__triform-visual:hover .project__triform-art{transform:scale(1.045)}
+.project__triform-visual .project__wash{background:linear-gradient(0deg,rgba(5,8,13,.72),transparent 60%)}
+.project__triform-visual .project__wordmark{left:20px;bottom:21px;font-size:clamp(33px,5vw,58px)}
+.project__triform-visual .project__index{color:#101a35}
 .project__image-credit{position:absolute;z-index:2;right:12px;bottom:12px;color:rgba(255,255,255,.72);font-size:6px;letter-spacing:.02em}
 .project__summary{margin:0 0 16px;color:var(--muted);font-size:10px;line-height:1.7}
 .project__soon{display:inline-flex;align-items:center;gap:8px;color:#abb5c4;font-size:10px}
@@ -170,7 +177,7 @@ a:focus-visible{outline-color:#a8c5ff}
 .section-heading>p:last-child{margin-top:16px}.project__visual{height:360px;border-radius:14px}
 .project__info{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.project__info>p{max-width:none}
 .project-grid{grid-template-columns:1fr;gap:15px}.project--next{min-height:220px}.work-note{min-height:160px}
-.project--forme{grid-template-columns:.92fr 1.08fr}.project__forme-visual{min-height:220px}.project__next-copy{padding:18px 14px}.project__summary{font-size:9px}
+.project--forme,.project--triform{grid-template-columns:.92fr 1.08fr}.project__forme-visual{min-height:220px}.project__triform-visual,.project__triform-art{min-height:220px}.project__next-copy{padding:18px 14px}.project__summary{font-size:9px}
 .process{padding:80px 0}.process__inner{display:block}.process__heading{position:static;margin-bottom:32px}
 .process-step{grid-template-columns:36px 1fr 20px;gap:10px;min-height:101px}
 .about{grid-template-columns:1fr;gap:37px;padding-block:80px}.about__visual{min-height:310px}
