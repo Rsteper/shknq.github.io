@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORVA — Wear the weather</title>
+<meta name="claude:search" content="ORVA is a demonstration online perfume store with a floating bottle, day and night modes and ten languages. Visitors browse three fragrances, match notes, fill a bag and try a checkout.">
+<meta name="description" content="Three fragrances drawn from cool mornings, warm dusk and dry woods.">
+<meta property="og:title" content="ORVA"><meta property="og:type" content="website">
+<script>try{var s=localStorage.getItem('orva-theme')}catch(e){}document.documentElement.dataset.theme=s||document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..700&family=Noto+Serif+Display:wdth,wght@62.5..100,200..600&display=swap" rel="stylesheet">
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#fbfbfc}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#101114}
+@property --lab{syntax:'<color>';inherits:true;initial-value:#0b0c0e}
+@property --labfg{syntax:'<color>';inherits:true;initial-value:#fff}
+@property --w{syntax:'<color>';inherits:true;initial-value:#7898b8}
+:root{box-sizing:border-box;--bg:#fbfbfc;--fg:#101114;--lab:#0b0c0e;--labfg:#fff;--w:#7898b8;transition:--bg .9s,--fg .9s,--lab .9s,--labfg .9s,--w .9s;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-theme=dark]{--bg:#0c0e12;--fg:#eef0f3;--lab:#f4f4f1;--labfg:#0b0c0e;--w:#b8d4f2;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit;margin:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--fg);font:300 1.05rem/1.6 Commissioner,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(35% 25% at 70% 35%,#9cc7ea45,transparent),radial-gradient(30% 30% at 30% 65%,#d9c2e83a,transparent),radial-gradient(25% 20% at 55% 75%,#f6d3b833,transparent);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(12deg) scale(1.15)}}
+h1,h2,h3,.logo{font-family:'Noto Serif Display',serif;font-weight:250;font-stretch:70%;line-height:1;overflow-wrap:break-word}
+h1{font-size:clamp(3.2rem,9vw,8.5rem)}h2{font-size:clamp(2.4rem,6vw,5rem);margin-bottom:1.5rem}h3{font-size:2.2rem}
+a{color:inherit;text-decoration:none}
+button,input,select,summary,.btn{font:inherit;color:inherit;background:none;border:1px solid color-mix(in srgb,var(--fg) 25%,transparent);border-radius:99px;padding:.45rem 1rem;cursor:pointer}
+input{cursor:text;min-width:0}option{color:#111;background:#fff}
+.solid,[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:3px}
+
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:var(--z-header);margin:8px;padding:.55rem 1.2rem;border-radius:40px;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
+.logo{font-size:1.7rem;letter-spacing:.3em;margin-right:auto}
+nav{display:flex;gap:1.4rem}nav a:hover{border-bottom:1px solid}
+.tools{display:flex;gap:.4rem;align-items:center}
+section{padding:clamp(4rem,8vw,7rem) clamp(1rem,6vw,6rem)}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - 80px);padding-block:2rem}
+.hero p{max-width:34ch;margin:1.5rem 0}
+.scene{position:relative;width:min(100%,58vh,600px);aspect-ratio:400/560;margin:auto}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;translate:calc(var(--px,0)*var(--d)) calc(var(--py,0)*var(--d));transition:translate .8s ease-out;animation:float 8s ease-in-out infinite alternate}
+.scene .back{--d:-14px;animation-duration:11s}.scene .bot{--d:6px}.scene .front{--d:22px;animation-duration:6.5s}
+@keyframes float{from{transform:translateY(-10px) rotate(-.8deg)}to{transform:translateY(12px) rotate(.8deg)}}
+.tools2{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:3rem 2rem}
+.card .scene{width:80%}.card:nth-child(2){margin-top:3rem}.card svg{animation:none;transition:scale .6s}.card:hover svg{scale:1.04}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-top:.8rem}
+.story{text-align:center;font:200 clamp(1.8rem,4vw,3.4rem)/1.25 'Noto Serif Display',serif;max-width:24ch;margin:auto}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%);border:0;padding:1.5rem;color:var(--fg);overflow:auto}
+dialog.glass{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+dialog::backdrop{background:#0006;backdrop-filter:blur(4px)}
+dialog form{display:grid;gap:.6rem;margin-top:1rem}
+footer{padding:4rem 1rem 2rem;text-align:center}footer .logo{display:block;font-size:clamp(5rem,22vw,20rem)}
+
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.scene{width:min(78%,48vh)}nav{order:3;width:100%;justify-content:center;font-size:.9rem}.card:nth-child(2){margin:0}header{border-radius:26px;padding-inline:.8rem}.logo{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--z-header:10;--z-menu:20;--z-toast:30}
+.glass{background:linear-gradient(135deg,#fff7,#fff0 42%),color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.04);backdrop-filter:blur(18px) saturate(1.7) brightness(1.04);border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);box-shadow:inset 0 1px 0 #fffd,inset 0 -1px 0 #0000001a,inset 1px 0 0 #fff6,0 1px 2px #0002,0 14px 40px #0002}
+:root[data-theme=dark] .glass{background:linear-gradient(135deg,#ffffff16,#fff0 42%),color-mix(in srgb,var(--bg) 64%,transparent);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #0006,0 14px 44px #0008}
+:root[data-theme] dialog.glass{background:color-mix(in srgb,var(--bg) 92%,transparent);border:0;border-left:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+h1,h2,.story{text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,.btn{transition:background .25s,color .25s,opacity .25s,scale .15s,border-color .25s}
+button:not(.solid):not([aria-pressed=true]):hover,.btn:not(.solid):hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.solid:hover{opacity:.86}button:active,.btn:active{scale:.96}
+button:disabled{opacity:.3;cursor:not-allowed;scale:1}
+button.ok,button.ok:hover{background:#1f8f5f;color:#fff;border-color:transparent;opacity:1}
+input{transition:border-color .25s,box-shadow .25s}
+input:focus{border-color:var(--fg);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 12%,transparent)}
+input[aria-invalid=true]{border-color:#e5484d}
+.num{display:inline-block;animation:numin .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes numin{from{opacity:0;translate:0 .4em}}
+.grid .card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.grid .card:nth-child(2){animation-delay:.07s}.grid .card:nth-child(3){animation-delay:.14s}
+@keyframes rise{from{opacity:0;translate:0 16px}}
+.card h3{transition:translate .5s cubic-bezier(.2,.8,.2,1)}.card:hover h3{translate:6px 0}
+.card:hover .row button:not(.ok){background:var(--fg);color:var(--bg)}
+.none{opacity:.7}
+.flag{width:22px;height:15px;border-radius:3px;flex:none;box-shadow:0 0 0 1px #0003}
+#langs{position:relative}#lbtn{display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem}
+.chev{width:9px;transition:rotate .3s}#lbtn[aria-expanded=true] .chev{rotate:180deg}
+#lmenu{position:absolute;right:0;top:calc(100% + 10px);z-index:var(--z-menu);display:grid;gap:2px;padding:.4rem;min-width:200px;max-height:min(70vh,calc(100svh - 110px));overflow:auto;border-radius:22px;transform-origin:top right;visibility:hidden;opacity:0;transform:translateY(-8px) scale(.96);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#lmenu.glass{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+#lmenu.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.22,1.2,.36,1)}
+#lmenu button{display:flex;align-items:center;gap:.7rem;border:0;border-radius:14px;text-align:left;padding:.5rem .7rem}
+#lmenu [aria-pressed=true]{background:color-mix(in srgb,var(--fg) 9%,transparent);color:inherit}
+#lmenu .ck{margin-left:auto;width:14px}
+#theme svg{overflow:visible}.cut{transition:transform .7s cubic-bezier(.4,0,.2,1);transform:translate(14px,-12px)}
+:root[data-theme=dark] .cut{transform:translate(5px,-4px)}
+.rays{transform-origin:12px 12px;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .5s}
+:root[data-theme=dark] .rays{transform:rotate(80deg) scale(.5);opacity:0}
+#open{display:flex;align-items:center;gap:.45rem}
+.cnt{display:grid;place-items:center;min-width:1.3rem;height:1.3rem;padding:0 .3rem;border-radius:99px;background:var(--fg);color:var(--bg);font-size:.75rem;font-weight:500}.cnt[hidden]{display:none}
+.bump .bagi{animation:tilt .6s cubic-bezier(.3,1.4,.5,1)}.bump .cnt{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tilt{30%{rotate:-10deg;translate:0 -2px}65%{rotate:6deg}}
+@keyframes pop{from{scale:.4;opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:var(--z-toast);translate:-50% 0;display:flex;align-items:center;gap:.8rem;padding:.6rem .6rem .6rem 1rem;border-radius:26px;width:max-content;max-width:calc(100vw - 24px);visibility:hidden;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .28s ease-in,transform .32s cubic-bezier(.4,0,1,1),visibility 0s .32s}
+#toast.show{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease-out,transform .55s cubic-bezier(.22,1.25,.36,1)}
+.thumb{width:34px;flex:none}.thumb .scene{width:100%}.thumb svg,.th svg{animation:none}
+.tx{display:grid;line-height:1.25;min-width:0}.tx b{font-weight:500}.tx span{font-size:.82rem;opacity:.7}.tx span:first-child{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+#tclose{border:0;padding:.3rem .6rem}
+.tick{width:30px;height:30px;flex:none}.tick circle{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.3;transform-box:fill-box;transform-origin:center}
+.tick path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.tick.draw path{animation:draw .5s .2s cubic-bezier(.65,0,.35,1) forwards}.tick.draw circle{animation:ring .6s ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes ring{from{scale:.6;opacity:0}}
+dialog#bag{translate:100% 0;transition:translate .5s cubic-bezier(.22,.9,.28,1)}
+dialog#bag:not(.in){transition-duration:.38s}dialog#bag.in{translate:0}
+dialog#bag::backdrop{opacity:0;transition:opacity .4s}dialog#bag.in::backdrop{opacity:1}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+.inf{display:grid;gap:.2rem}.inf span{font-size:.9rem;opacity:.7}
+.qc{display:flex;gap:.5rem;align-items:center;margin-top:.3rem}.qc button{width:2rem;height:2rem;padding:0;display:grid;place-items:center}
+.end{display:grid;justify-items:end;gap:.4rem}
+.empty{display:grid;justify-items:center;gap:1rem;padding:4rem 1rem;text-align:center}.empty svg{opacity:.45}
+@media(prefers-reduced-motion:reduce){.tick path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="chrome"><stop stop-color="#6f767e"/><stop offset=".25" stop-color="#fff"/><stop offset=".5" stop-color="#9aa2ab"/><stop offset=".8" stop-color="#eef1f4"/><stop offset="1" stop-color="#666c74"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#8fa6bd" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".12"/><stop offset=".85" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#7f97b0" stop-opacity=".6"/></linearGradient>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+<linearGradient id="water" x2="1" y2="1"><stop style="stop-color:var(--w)" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset=".75" style="stop-color:var(--w)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--w)" stop-opacity=".65"/></linearGradient>
+<radialGradient id="drop" cx=".4" cy=".35"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".65" style="stop-color:var(--w)" stop-opacity=".25"/><stop offset="1" style="stop-color:var(--w)" stop-opacity=".9"/></radialGradient>
+<filter id="liq" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".016 .022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
+<symbol id="f-en" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></symbol><symbol id="f-es" viewBox="0 0 60 40"><rect y="0" width="60" height="40" fill="#c60b1e"/><rect y="10" width="60" height="20" fill="#ffc400"/></symbol><symbol id="f-pl" viewBox="0 0 60 40"><rect y="0" width="60" height="40" fill="#fff"/><rect y="20" width="60" height="20" fill="#dc143c"/></symbol><symbol id="f-de" viewBox="0 0 60 40"><rect y="0" width="60" height="40" fill="#000"/><rect y="13.3" width="60" height="26.7" fill="#d00"/><rect y="26.7" width="60" height="13.3" fill="#ffce00"/></symbol><symbol id="f-fr" viewBox="0 0 60 40"><rect width="60" height="40" fill="#ed2939"/><rect width="40" height="40" fill="#fff"/><rect width="20" height="40" fill="#002395"/></symbol><symbol id="f-fi" viewBox="0 0 60 40"><rect y="0" width="60" height="40" fill="#fff"/><path d="M21 0v40M0 20h60" stroke="#003580" stroke-width="9"/></symbol><symbol id="f-el" viewBox="0 0 27 18"><rect width="27" height="18" fill="#0d5eaf"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0d5eaf"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></symbol><symbol id="f-bg" viewBox="0 0 60 40"><rect y="0" width="60" height="40" fill="#fff"/><rect y="13.3" width="60" height="26.7" fill="#00966e"/><rect y="26.7" width="60" height="13.3" fill="#d62612"/></symbol><symbol id="f-ru" viewBox="0 0 60 40"><rect y="0" width="60" height="40" fill="#fff"/><rect y="13.3" width="60" height="26.7" fill="#0039a6"/><rect y="26.7" width="60" height="13.3" fill="#d52b1e"/></symbol><symbol id="f-uk" viewBox="0 0 60 40"><rect y="0" width="60" height="20" fill="#0057b7"/><rect y="20" width="60" height="20" fill="#ffd700"/></symbol></defs></svg>
+<header class="glass">
+<a class="logo" href="#home">ORVA</a>
+<nav><a href="#shop" data-t="0"></a><a href="#finder" data-t="1"></a><a href="#story" data-t="2"></a></nav>
+<div class="tools">
+<div id="langs"><button id="lbtn" aria-haspopup="true" aria-expanded="false"></button><div id="lmenu" class="glass" role="group"></div></div>
+<button id="theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="12" cy="12" r="6" fill="#000"/></mask><circle cx="12" cy="12" r="5.5" fill="currentColor" mask="url(#mm)"/><path class="rays" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button id="open"></button>
+</div>
+</header>
+<main id="home">
+<section class="hero"><div><h1 data-t="3"></h1><p data-t="4"></p><a class="btn solid" href="#shop" data-t="0"></a></div><div id="heroArt"></div></section>
+<section id="shop"><h2 data-t="0"></h2><div class="tools2"><input id="q" type="search"><span id="fams"></span><select id="sort" aria-label="€ / A–Z"><option value="">★</option><option value="up">€ ↑</option><option value="down">€ ↓</option><option value="az">A–Z</option></select></div><div class="grid" id="grid" aria-live="polite"></div></section>
+<section id="finder"><h2 data-t="1"></h2><p data-t="30"></p><div class="tools2" id="notes"></div><div class="grid" id="match" aria-live="polite"></div></section>
+<section id="story"><p class="story" data-t="31"></p></section>
+<section><h2 data-t="32"></h2><form id="news" class="tools2" novalidate><input type="email" required data-l="13"><button class="solid" data-t="33"></button><p role="status"></p></form></section>
+</main>
+<main id="product" hidden></main>
+<footer><span class="logo">ORVA</span><p data-t="16"></p></footer>
+<dialog id="bag" class="glass" aria-labelledby="bagt"><div class="row"><h3 id="bagt" data-t="8"></h3><button id="close">×</button></div><div id="items"></div>
+<form id="pay" novalidate hidden><input required data-l="12" autocomplete="name"><input type="email" required data-l="13" autocomplete="email"><input required data-l="14" autocomplete="street-address"><button class="solid" data-t="15"></button><p role="status"></p></form></dialog>
+<div id="toast" class="glass"><svg id="tick" class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.2 12.6l3.3 3.2 6.3-6.6" pathLength="1"/></svg><div id="tthumb" class="thumb" aria-hidden="true"></div><div class="tx"><span id="ttl"></span><b id="tname"></b><span id="tsub"></span></div><button id="tview"></button><button id="tclose">×</button></div><p id="live" class="sr" role="status"></p>
+<script>
+// Brand, languages, products and prices live here.
+const CONFIG={brand:'ORVA',currency:'EUR',volumes:[30,50,100]};
+const NAMES={en:'English',es:'Español',pl:'Polski',de:'Deutsch',fr:'Français',fi:'Suomi',el:'Ελληνικά',bg:'Български',ru:'Русский',uk:'Українська'};
+const T={
+en:`Shop|Find your scent|Our story|Wear the weather.|Three fragrances drawn from cool mornings, warm dusk and dry woods.|Search|All|Add to bag|Bag|Your bag is empty.|Total|Checkout|Name|Email|Delivery address|Place demo order|Demo only: nothing is sent or charged. Prices are samples.|Fresh|Floral|Woody|Top notes|Heart notes|Base notes|Bergamot|Pear|Iris|Jasmine|Fig|Cedar|Musk|Tap the notes you love|We start with a feeling in the air, then compose the scent that lets you keep it close.|New releases by email|Subscribe|Cool citrus with a soft, clean finish.|Petals warmed by the last light.|Green fig over dry wood and skin.|Please check this field.|Remove|Switch day or night|Added to bag`,
+es:`Tienda|Encuentra tu aroma|Nuestra historia|Lleva el clima puesto.|Tres fragancias nacidas de mañanas frescas, atardeceres cálidos y maderas secas.|Buscar|Todo|Añadir a la bolsa|Bolsa|Tu bolsa está vacía.|Total|Finalizar compra|Nombre|Correo electrónico|Dirección de entrega|Hacer pedido de prueba|Solo demostración: no se envía ni se cobra nada. Los precios son de ejemplo.|Fresca|Floral|Amaderada|Notas de salida|Notas de corazón|Notas de fondo|Bergamota|Pera|Iris|Jazmín|Higo|Cedro|Almizcle|Elige las notas que te gustan|Partimos de una sensación en el aire y componemos el aroma para llevarla contigo.|Novedades en tu correo|Suscribirme|Cítricos frescos con un final limpio y suave.|Pétalos templados por la última luz.|Higo verde sobre madera seca y piel.|Revisa este campo.|Quitar|Cambiar entre día y noche|Añadido a la bolsa`,
+pl:`Sklep|Znajdź swój zapach|Nasza historia|Noś pogodę.|Trzy zapachy inspirowane chłodnym porankiem, ciepłym zmierzchem i suchym drewnem.|Szukaj|Wszystkie|Dodaj do koszyka|Koszyk|Twój koszyk jest pusty.|Razem|Do kasy|Imię i nazwisko|E-mail|Adres dostawy|Złóż zamówienie testowe|Tylko demo: nic nie jest wysyłane ani pobierane. Ceny są przykładowe.|Świeże|Kwiatowe|Drzewne|Nuty głowy|Nuty serca|Nuty bazy|Bergamotka|Gruszka|Irys|Jaśmin|Figa|Cedr|Piżmo|Wybierz nuty, które lubisz|Zaczynamy od wrażenia w powietrzu i komponujemy zapach, który pozwala zatrzymać je przy sobie.|Nowości e-mailem|Zapisz się|Chłodne cytrusy z miękkim, czystym finiszem.|Płatki ogrzane ostatnim światłem.|Zielona figa na suchym drewnie i skórze.|Sprawdź to pole.|Usuń|Przełącz dzień lub noc|Dodano do koszyka`,
+de:`Shop|Finde deinen Duft|Unsere Geschichte|Trag das Wetter.|Drei Düfte aus kühlen Morgen, warmer Dämmerung und trockenen Hölzern.|Suchen|Alle|In die Tasche|Tasche|Deine Tasche ist leer.|Gesamt|Zur Kasse|Name|E-Mail|Lieferadresse|Testbestellung aufgeben|Nur Demo: Nichts wird gesendet oder berechnet. Preise sind Beispiele.|Frisch|Blumig|Holzig|Kopfnote|Herznote|Basisnote|Bergamotte|Birne|Iris|Jasmin|Feige|Zeder|Moschus|Wähle deine Lieblingsnoten|Am Anfang steht ein Gefühl in der Luft. Daraus komponieren wir einen Duft, der es bei dir hält.|Neuheiten per E-Mail|Abonnieren|Kühle Zitrusfrische mit weichem, klarem Ausklang.|Blütenblätter im letzten warmen Licht.|Grüne Feige auf trockenem Holz und Haut.|Bitte prüfe dieses Feld.|Entfernen|Tag oder Nacht wählen|Zur Tasche hinzugefügt`,
+fr:`Boutique|Trouvez votre parfum|Notre histoire|Portez le ciel.|Trois parfums nés des matins frais, des soirs tièdes et des bois secs.|Rechercher|Tous|Ajouter au panier|Panier|Votre panier est vide.|Total|Commander|Nom|E-mail|Adresse de livraison|Passer une commande test|Démonstration : rien n’est envoyé ni débité. Les prix sont fictifs.|Frais|Floral|Boisé|Notes de tête|Notes de cœur|Notes de fond|Bergamote|Poire|Iris|Jasmin|Figue|Cèdre|Musc|Choisissez les notes que vous aimez|Nous partons d’une sensation dans l’air, puis composons le parfum qui la garde près de vous.|Les nouveautés par e-mail|S’abonner|Des agrumes frais au sillage doux et net.|Des pétales tiédis par la dernière lumière.|Figue verte sur bois sec et peau.|Veuillez vérifier ce champ.|Retirer|Passer en mode jour ou nuit|Ajouté au panier`,
+fi:`Kauppa|Löydä tuoksusi|Tarinamme|Pue sää yllesi.|Kolme tuoksua viileistä aamuista, lämpimästä hämärästä ja kuivasta puusta.|Haku|Kaikki|Lisää koriin|Kori|Korisi on tyhjä.|Yhteensä|Kassalle|Nimi|Sähköposti|Toimitusosoite|Tee testitilaus|Vain demo: mitään ei lähetetä eikä veloiteta. Hinnat ovat esimerkkejä.|Raikas|Kukkainen|Puinen|Huipputuoksut|Sydäntuoksut|Pohjatuoksut|Bergamotti|Päärynä|Iiris|Jasmiini|Viikuna|Setri|Myski|Valitse lempituoksusi|Aloitamme tunnelmasta ilmassa ja sommittelemme tuoksun, joka pitää sen lähelläsi.|Uutuudet sähköpostiin|Tilaa|Viileä sitrus ja pehmeän puhdas jälkituoksu.|Illan viime valon lämmittämät terälehdet.|Vihreä viikuna, kuiva puu ja iho.|Tarkista tämä kenttä.|Poista|Vaihda päivä tai yö|Lisätty koriin`,
+el:`Κατάστημα|Βρες το άρωμά σου|Η ιστορία μας|Φόρεσε τον καιρό.|Τρία αρώματα από δροσερά πρωινά, ζεστά δειλινά και ξηρά ξύλα.|Αναζήτηση|Όλα|Στην τσάντα|Τσάντα|Η τσάντα σου είναι άδεια.|Σύνολο|Ταμείο|Όνομα|Email|Διεύθυνση παράδοσης|Δοκιμαστική παραγγελία|Μόνο επίδειξη: τίποτα δεν στέλνεται ούτε χρεώνεται. Οι τιμές είναι ενδεικτικές.|Φρέσκο|Λουλουδάτο|Ξυλώδες|Νότες κορυφής|Νότες καρδιάς|Νότες βάσης|Περγαμόντο|Αχλάδι|Ίριδα|Γιασεμί|Σύκο|Κέδρος|Μόσχος|Διάλεξε τις νότες που αγαπάς|Ξεκινάμε από μια αίσθηση στον αέρα και συνθέτουμε το άρωμα που την κρατά κοντά σου.|Νέα αρώματα με email|Εγγραφή|Δροσερά εσπεριδοειδή με απαλό, καθαρό τελείωμα.|Πέταλα ζεσταμένα από το τελευταίο φως.|Πράσινο σύκο πάνω σε ξηρό ξύλο και δέρμα.|Έλεγξε αυτό το πεδίο.|Αφαίρεση|Εναλλαγή ημέρας και νύχτας|Προστέθηκε στην τσάντα`,
+bg:`Магазин|Открий своя аромат|Нашата история|Носи времето.|Три аромата от хладни утрини, топли залези и сухи дървета.|Търсене|Всички|Добави в чантата|Чанта|Чантата е празна.|Общо|Към касата|Име|Имейл|Адрес за доставка|Пробна поръчка|Само демо: нищо не се изпраща и не се таксува. Цените са примерни.|Свеж|Цветен|Дървесен|Връхни нотки|Сърдечни нотки|Базови нотки|Бергамот|Круша|Ирис|Жасмин|Смокиня|Кедър|Мускус|Избери любимите си нотки|Започваме с усещане във въздуха и създаваме аромат, който го пази близо до теб.|Новости по имейл|Абонирай се|Хладни цитруси с мек и чист завършек.|Венчелистчета, стоплени от последната светлина.|Зелена смокиня върху сухо дърво и кожа.|Провери това поле.|Премахни|Смени ден или нощ|Добавено в чантата`,
+ru:`Магазин|Найти свой аромат|Наша история|Носите погоду.|Три аромата: прохладное утро, тёплые сумерки и сухое дерево.|Поиск|Все|В корзину|Корзина|Корзина пуста.|Итого|Оформить|Имя|Эл. почта|Адрес доставки|Оформить тестовый заказ|Только демо: ничего не отправляется и не списывается. Цены условные.|Свежий|Цветочный|Древесный|Верхние ноты|Ноты сердца|Базовые ноты|Бергамот|Груша|Ирис|Жасмин|Инжир|Кедр|Мускус|Отметьте любимые ноты|Мы начинаем с ощущения в воздухе и создаём аромат, который сохраняет его рядом.|Новинки по почте|Подписаться|Прохладные цитрусы с мягким чистым шлейфом.|Лепестки, согретые последним светом.|Зелёный инжир, сухое дерево и кожа.|Проверьте это поле.|Удалить|Переключить день и ночь|Добавлено в корзину`,
+uk:`Крамниця|Знайти свій аромат|Наша історія|Носіть погоду.|Три аромати: прохолодний ранок, теплі сутінки та сухе дерево.|Пошук|Усі|До кошика|Кошик|Кошик порожній.|Разом|Оформити|Ім’я|Ел. пошта|Адреса доставки|Оформити тестове замовлення|Лише демо: нічого не надсилається й не списується. Ціни умовні.|Свіжий|Квітковий|Деревний|Верхні ноти|Ноти серця|Базові ноти|Бергамот|Груша|Ірис|Жасмин|Інжир|Кедр|Мускус|Позначте улюблені ноти|Ми починаємо з відчуття в повітрі та створюємо аромат, що зберігає його поруч.|Новинки поштою|Підписатися|Прохолодні цитруси з м’яким чистим шлейфом.|Пелюстки, зігріті останнім світлом.|Зелений інжир, сухе дерево та шкіра.|Перевірте це поле.|Видалити|Перемкнути день і ніч|Додано до кошика`};
+const MORE={en:'View bag|Close|Nothing matches your search.',es:'Ver bolsa|Cerrar|Nada coincide con tu búsqueda.',pl:'Zobacz koszyk|Zamknij|Brak wyników wyszukiwania.',de:'Tasche ansehen|Schließen|Keine Treffer für deine Suche.',fr:'Voir le panier|Fermer|Aucun résultat pour votre recherche.',fi:'Näytä kori|Sulje|Haulla ei löytynyt mitään.',el:'Προβολή τσάντας|Κλείσιμο|Δεν βρέθηκε τίποτα για την αναζήτησή σου.',bg:'Към чантата|Затвори|Няма резултати от търсенето.',ru:'Открыть корзину|Закрыть|По вашему запросу ничего не найдено.',uk:'Відкрити кошик|Закрити|За вашим запитом нічого не знайдено.'};for(const k in MORE)T[k]+='|'+MORE[k];
+let cur=0,prevN=-1,tt,bt,ct;
+// f: family, n: top/heart/base, d: description (numbers are text keys)
+const P=[{id:'aer',f:17,n:[23,24,29],d:34,p:[52,78,118],c:'#8fd0e6'},{id:'sol',f:18,n:[24,26,25],d:35,p:[56,84,128],c:'#f2ae86'},{id:'nox',f:19,n:[27,28,29],d:36,p:[60,90,138],c:'#b98a52'}];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const load=(k,v)=>{try{return JSON.parse(localStorage.getItem('orva-'+k))??v}catch{return v}},save=(k,v)=>{try{localStorage.setItem('orva-'+k,k==='theme'?v:JSON.stringify(v))}catch{}};
+const nav=navigator.language.slice(0,2);
+let lang=load('lang',T[nav]?nav:'en'),cart=load('cart',[]).filter(i=>P[i.p]),fam=0,picked=new Set,vol=1,qty=1;
+const t=i=>T[lang].split('|')[i],money=v=>new Intl.NumberFormat(lang,{style:'currency',currency:CONFIG.currency}).format(v),name=p=>p.id.toUpperCase();
+
+function drops(seed,n){let s=seed,o='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++){const a=r()*6.283,d=140+r()*120,x=200+Math.cos(a)*d*.9,y=300+Math.sin(a)*d,z=r()<.12?8+r()*9:1.5+r()*4.5;o+=`<g transform="translate(${x} ${y}) rotate(${a*57.3+90})"><ellipse rx="${z*.75}" ry="${z*(1+r()*.6)}" fill="url(#drop)"/><circle cx="${-z*.2}" cy="${-z*.35}" r="${z*.2}" fill="#fff"/></g>`}return o}
+const water=d=>`<path d="${d}" fill="url(#water)" stroke="#fff" stroke-width="2.5" filter="url(#liq)"/>`;
+const svg=(cls,body,box='0 0 400 560')=>`<svg class="${cls}" viewBox="${box}" aria-hidden="true">${body}</svg>`;
+const B='M88 215C88 165 135 148 200 148S312 165 312 215V445Q312 478 278 478H122Q88 478 88 445Z';
+const bottle=p=>`<path d="${B}" fill="url(#glass)" stroke="url(#chrome)" stroke-width="3"/><path d="M102 234C145 246 250 220 298 234V436Q298 450 282 450H118Q102 450 102 436Z" fill="${p.c}" opacity=".55"/><path d="M102 234C145 222 250 246 298 234C250 224 150 244 102 234Z" fill="#fff" opacity=".8"/><path d="M200 152L212 438" stroke="#fff" stroke-width="3" opacity=".45"/><path d="M108 462Q200 474 292 462" stroke="#fff" stroke-width="6" fill="none" opacity=".75"/><rect x="101" y="200" width="15" height="245" rx="7" fill="url(#shine)"/><rect x="290" y="205" width="5" height="235" rx="2" fill="url(#shine)"/><rect x="170" y="116" width="60" height="36" fill="url(#chrome)"/><rect x="138" y="54" width="124" height="68" rx="16" fill="url(#chrome)"/><ellipse cx="200" cy="61" rx="52" ry="4" fill="#fff" opacity=".8"/><rect x="132" y="272" width="136" height="112" rx="3" style="fill:var(--lab)"/><g text-anchor="middle" style="fill:var(--labfg);font-family:'Noto Serif Display',serif"><text x="204" y="325" style="font-size:29px;letter-spacing:8px">${CONFIG.brand}</text><text x="202" y="360" style="font-size:11px;letter-spacing:5px">${name(p)}</text></g>`;
+function scene(p,full,box){const label=`role="img" aria-label="${CONFIG.brand} ${name(p)}"`;
+ return`<div class="scene" ${label}>${full?svg('back',water('M24 468C-14 340 78 262 16 140C128 222 60 340 112 414C168 482 250 430 318 478C220 540 70 552 24 468Z')+water('M372 108C440 230 322 292 396 418C292 350 350 236 290 172C256 136 200 160 158 92C250 66 338 56 372 108Z')+drops(11,46),box):''}${svg('bot',bottle(p),box)}${full?svg('front',water('M46 424C76 528 296 550 374 402C366 508 282 522 204 514C126 508 66 488 46 424Z')+drops(29,24),box):''}</div>`}
+
+const card=i=>{const p=P[i];return`<article class="card"><a href="#p-${p.id}">${scene(p)}<h3>${name(p)}</h3></a><p>${t(p.f)} · ${CONFIG.volumes[0]} ml<br>${t(p.d)}</p><div class="row"><span>${money(p.p[0])}</span><button data-add="${i}" data-v="0">${t(7)}</button></div></article>`};
+function grid(){const q=$('#q').value.toLowerCase(),s=$('#sort').value;
+ const list=P.map((p,i)=>i).filter(i=>{const p=P[i];return(!fam||p.f===fam)&&[name(p),t(p.f),t(p.d),...p.n.map(t)].join(' ').toLowerCase().includes(q)});
+ if(s)list.sort((a,b)=>s==='az'?name(P[a]).localeCompare(name(P[b])):(P[a].p[0]-P[b].p[0])*(s==='up'?1:-1));
+ $('#grid').innerHTML=list.map(card).join('')||`<p class="none">${t(43)}</p>`;
+ $('#fams').innerHTML=[0,17,18,19].map(f=>`<button data-fam="${f}" aria-pressed="${f===fam}">${t(f||6)}</button>`).join(' ')}
+function finder(){$('#notes').innerHTML=[23,24,25,26,27,28,29].map(n=>`<button data-note="${n}" aria-pressed="${picked.has(n)}">${t(n)}</button>`).join('');
+ const score=P.map(p=>p.n.filter(n=>picked.has(n)).length),top=Math.max(...score);
+ $('#match').innerHTML=top?score.map((s,i)=>s===top?card(i):'').join(''):''}
+function product(){const i=P.findIndex(p=>'#p-'+p.id===location.hash),p=P[i],el=$('#product');el.hidden=!p;cur=i;
+ const hid=$('#home').hidden;$('#home').hidden=!!p;if(!p){if(hid)$(location.hash||'#home')?.scrollIntoView();return}
+ el.innerHTML=`<section class="hero"><div id="view">${scene(p,true)}<div class="row" style="justify-content:center">${['0 0 400 560','100 230 200 280','100 20 200 280'].map((b,k)=>`<button data-box="${b}">${k+1}</button>`).join('')}</div></div><div><h1>${name(p)}</h1><p>${t(p.f)}. ${t(p.d)}</p><div class="row" style="justify-content:start">${CONFIG.volumes.map((v,k)=>`<button data-vol="${k}" aria-pressed="${k===vol}">${v} ml</button>`).join('')}</div><h3 id="price" class="num">${money(p.p[vol]*qty)}</h3><div class="row" style="justify-content:start"><button data-qty="-1" ${qty<2?'disabled':''}>−</button><span id="qn" class="num">${qty}</span><button data-qty="1" ${qty>8?'disabled':''}>+</button><button id="addp" class="solid" data-add="${i}" data-v="${vol}" data-n="${qty}">${t(7)}</button></div>${p.n.map((n,k)=>`<p class="row"><span>${t(20+k)}</span><b>${t(n)}</b></p>`).join('')}</div></section><section><div class="grid">${P.map((_,k)=>k===i?'':card(k)).join('')}</div></section>`}
+function bag(){save('cart',cart);const count=cart.reduce((a,i)=>a+i.q,0),total=cart.reduce((a,i)=>a+i.q*P[i.p].p[i.v],0);
+ const o=$('#open');o.innerHTML=`<svg class="bagi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span>${t(8)}</span><b class="cnt"${count?'':' hidden'}>${count}</b>`;o.setAttribute('aria-label',`${t(8)} ${count}`);if(prevN>=0&&count>prevN){o.classList.add('bump');clearTimeout(bt);bt=setTimeout(()=>o.classList.remove('bump'),700)}prevN=count;
+ $('#items').innerHTML=cart.length?cart.map((i,k)=>`<div class="line"><div class="th">${scene(P[i.p])}</div><div class="inf"><b>${name(P[i.p])}</b><span>${CONFIG.volumes[i.v]} ml · ${money(P[i.p].p[i.v])}</span><div class="qc"><button data-step="-1" data-k="${k}" ${i.q<2?'disabled':''}>−</button><span class="num">${i.q}</span><button data-step="1" data-k="${k}" ${i.q>8?'disabled':''}>+</button></div></div><div class="end"><b>${money(i.q*P[i.p].p[i.v])}</b><button data-del="${k}" aria-label="${t(38)}">×</button></div></div>`).join('')+`<h3 class="row"><span>${t(10)}</span><span>${money(total)}</span></h3><div class="row"><button id="cont">${t(0)}</button><button class="solid" id="go">${t(11)}</button></div>`:`<div class="empty"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><p>${t(9)}</p><button class="solid" id="cont">${t(0)}</button></div>`;
+ if(!cart.length)$('#pay').hidden=true}
+function render(){document.documentElement.lang=lang;document.title=`${CONFIG.brand} — ${t(3)}`;$('meta[name=description]').content=t(4);
+ $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$$('[data-l]').forEach(e=>{e.placeholder=t(e.dataset.l);e.setAttribute('aria-label',t(e.dataset.l))});
+ $('#q').placeholder=t(5);$('#q').setAttribute('aria-label',t(5));$$('form [role=status]').forEach(e=>e.textContent='');$('#close').setAttribute('aria-label',t(42));$('#tview').textContent=t(41);$('#tclose').setAttribute('aria-label',t(42));
+ $('#lbtn').innerHTML=`${flag(lang)}<span>${lang.toUpperCase()}</span><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;$('#lbtn').setAttribute('aria-label',NAMES[lang]);
+ $('#lmenu').innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${k===lang}">${flag(k)}<span>${v}</span>${k===lang?'<svg class="ck" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button>`).join('');
+ themeButton();grid();finder();product();bag()}
+function themeButton(){const d=document.documentElement.dataset.theme==='dark';$('#theme').setAttribute('aria-label',t(39))}
+const flag=k=>`<svg class="flag" aria-hidden="true"><use href="#f-${k}"/></svg>`;
+const menu=o=>{$('#lmenu').classList.toggle('open',o);$('#lbtn').setAttribute('aria-expanded',o)};
+const arm=()=>{clearTimeout(tt);tt=setTimeout(hideToast,3800)},hideToast=()=>{clearTimeout(tt);$('#toast').classList.remove('show')};
+function toastShow(p,v){const e=$('#toast'),q=P[p];$('#ttl').textContent=t(40);$('#tname').textContent=name(q);$('#tsub').textContent=CONFIG.volumes[v]+' ml';$('#tthumb').innerHTML=scene(q);const k=$('#tick');k.classList.remove('draw');void k.getBoundingClientRect();k.classList.add('draw');e.classList.add('show');arm();const l=$('#live');l.textContent='';setTimeout(()=>l.textContent=`${t(40)}: ${name(q)}, ${CONFIG.volumes[v]} ml`,60)}
+function added(b,p,v){toastShow(p,v);b.classList.add('ok');b.textContent=t(40);clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');b.textContent=t(7)},1600)}
+{const T_=$('#toast');T_.onmouseenter=()=>clearTimeout(tt);T_.onmouseleave=()=>{if(T_.classList.contains('show'))arm()};T_.addEventListener('focusin',()=>clearTimeout(tt));T_.addEventListener('focusout',()=>{if(T_.classList.contains('show'))arm()})}
+const D=$('#bag');
+function openBag(){hideToast();clearTimeout(ct);if(!D.open)D.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>D.classList.add('in')))}
+function closeBag(){if(!D.open)return;D.classList.remove('in');clearTimeout(ct);ct=setTimeout(()=>D.close(),matchMedia('(prefers-reduced-motion:reduce)').matches?0:400)}
+D.addEventListener('cancel',e=>{e.preventDefault();closeBag()});
+D.addEventListener('click',e=>{const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeBag()});
+function buy(){const p=P[cur],pr=$('#price'),qn=$('#qn');pr.textContent=money(p.p[vol]*qty);qn.textContent=qty;for(const e of[pr,qn]){e.classList.remove('num');void e.offsetWidth;e.classList.add('num')}$$('[data-vol]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.vol===vol));$$('[data-qty]').forEach(b=>b.disabled=+b.dataset.qty<0?qty<2:qty>8);const a=$('#addp');a.dataset.v=vol;a.dataset.n=qty}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!e.target.closest('#langs'))menu(false);if(!b)return;const d=b.dataset;
+ if(d.lang){lang=d.lang;save('lang',lang);menu(false);render()}else if(b.id==='lbtn')menu(!$('#lmenu').classList.contains('open'))
+ else if(b.id==='theme'){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';save('theme',r.dataset.theme);themeButton()}
+ else if(d.add){const p=+d.add,v=+d.v,n=+(d.n||1),old=cart.find(i=>i.p===p&&i.v===v);old?old.q=Math.min(9,old.q+n):cart.push({p,v,q:n});bag();added(b,p,v)}
+ else if(d.step){const i=cart[d.k];i.q=Math.max(1,Math.min(9,i.q+ +d.step));bag()}
+ else if(d.del){cart.splice(d.del,1);bag()}
+ else if(d.fam){fam=+d.fam;grid()}
+ else if(d.note){const n=+d.note;picked.has(n)?picked.delete(n):picked.add(n);finder()}
+ else if(d.vol){vol=+d.vol;buy()}
+ else if(d.qty){qty=Math.max(1,Math.min(9,qty+ +d.qty));buy()}
+ else if(d.box)$$('#view svg').forEach(s=>s.setAttribute('viewBox',d.box));
+ else if(b.id==='open')openBag();else if(b.id==='tview'){hideToast();openBag()}else if(b.id==='tclose')hideToast();
+ else if(b.id==='close'||b.id==='cont')closeBag();
+ else if(b.id==='go'){$('#pay').hidden=false;$('#pay input').focus()}});
+$('#q').oninput=grid;$('#sort').onchange=grid;$('#q').onkeydown=e=>{if(e.key==='Escape'&&e.target.value){e.target.value='';grid()}};addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#lmenu').classList.contains('open')){menu(false);$('#lbtn').focus()}else hideToast()});
+for(const f of[$('#news'),$('#pay')]){f.onsubmit=e=>{e.preventDefault();const inputs=[...f.querySelectorAll('input')];inputs.forEach(i=>{i.setCustomValidity('');const bad=!i.value.trim()||!i.validity.valid;if(bad)i.setCustomValidity(t(37));i.setAttribute('aria-invalid',bad)});const ok=f.reportValidity();f.querySelector('[role=status]').textContent=ok?t(16):t(37)};f.oninput=e=>{e.target.setCustomValidity('');e.target.removeAttribute('aria-invalid')}}
+addEventListener('hashchange',()=>{vol=1;qty=1;closeBag();product();if(location.hash.startsWith('#p-'))scrollTo(0,0)});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const s=document.documentElement.style;s.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));s.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))});
+$('#heroArt').innerHTML=scene(P[0],true);render();
+</script>
+</body>
+</html>
